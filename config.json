@@ -1,0 +1,21 @@
+{
+  "business_name": "نام کسب‌وکار شما",
+  "business_type": "زمینه فعالیت و توضیح کسب‌وکار",
+  "instagram_username": "your.instagram",
+  "website": "",
+  "language": "fa",
+  "daily_content": {"posts": 1, "stories": 3, "reels": 1},
+  "content_topics": ["آموزش", "معرفی خدمات یا محصولات", "پرسش‌های متداول", "پشت صحنه", "اعتمادسازی"],
+  "content_type": "ترکیبی و متناسب با کسب‌وکار",
+  "custom_prompt": "",
+  "timezone": "Asia/Tehran",
+  "schedule": {
+    "story_1": "09:00", "story_2": "13:00", "story_3": "18:00",
+    "post_1": "11:00", "reel_1": "20:00"
+  },
+  "image_style": "professional realistic photography, clean composition, natural lighting, one clear subject, no text, no logos",
+  "voiceover": true,
+  "story_music": true,
+  "buffer_queue_safety_limit": 30,
+  "formats": ["آموزشی و کاربردی", "معرفی محصول یا خدمت", "پرسش و پاسخ", "اشتباه رایج و راه‌حل", "داستان برند", "نکته کوتاه و قابل ذخیره"]
+}

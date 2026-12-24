@@ -1,0 +1,6 @@
+output/*/
+output/*.json
+__pycache__/
+*.tmp
+setup-portal/.env
+setup-portal/node_modules/
