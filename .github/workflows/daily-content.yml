@@ -37,8 +37,8 @@ jobs:
         run: |
           git config user.name "Content Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add memory/
-          git add output/*.json 2>/dev/null || true
+          mkdir -p memory
+          git add memory/ || true
           git diff --cached --quiet || git commit -m "Update memory"
           git pull --rebase && git push
       - uses: actions/upload-artifact@v4
