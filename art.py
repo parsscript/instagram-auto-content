@@ -12,7 +12,10 @@ MODEL = "@cf/black-forest-labs/flux-1-schnell"
 def background(prompt, path, style):
     """Return the saved image path, or None so the card falls back to the plain background."""
     account, token = os.getenv("CF_ACCOUNT_ID"), os.getenv("CF_API_TOKEN")
-    if not (account and token and prompt):
+    if not (account and token):
+        print("::warning::CF_ACCOUNT_ID / CF_API_TOKEN not set: no AI pictures, using designed backgrounds")
+        return None
+    if not prompt:
         return None
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{MODEL}"
     for attempt in (1, 2):

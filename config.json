@@ -14,7 +14,6 @@
     "post_1": "11:00", "reel_1": "20:00"
   },
   "image_style": "professional realistic photography, clean composition, natural lighting, one clear subject, no text, no logos",
-  "voiceover": true,
   "story_music": true,
   "buffer_queue_safety_limit": 30,
   "formats": ["آموزشی و کاربردی", "معرفی محصول یا خدمت", "پرسش و پاسخ", "اشتباه رایج و راه‌حل", "داستان برند", "نکته کوتاه و قابل ذخیره"]

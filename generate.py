@@ -4,7 +4,7 @@ import os
 import random
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -109,15 +109,15 @@ Write natural, simple {CONFIG.get('language', 'Persian')} content suitable for t
 
 For every story: title, body, image_prompt (English, 35-60 words).
 For every post: caption and 5-6 slides; each slide has title, body, image_prompt (English, 35-60 words).
-For every reel: caption and 4 slides; each slide has title, body, voice (one natural spoken sentence), image_prompt (English, 35-60 words).
+For every reel: caption and 4 slides; each slide has title, body, image_prompt (English, 35-60 words).
 Image prompts should describe a clear, practical scene relevant to the business, not text, logos or watermarks. Keep visuals consistent within each individual post/reel.
-Slides: title max 8 words, body max 30 words. Keep captions concise and include a useful CTA. Stories should form a sequence when there are multiple stories.
+Slides: title max 6 words, body max 20 words. The first slide of every post/reel is a scroll-stopping hook (a concrete question, mistake or promise); the last one is one clear CTA. Videos have no narration, so the on-screen text must stand on its own. Keep captions concise and include a useful CTA. Stories should form a sequence when there are multiple stories.
 
 Return ONLY valid JSON in this exact schema:
 {{"title":"daily theme","lesson":"short lesson for next time",
  "stories":[{{"title":"","body":"","image_prompt":""}}],
  "posts":[{{"caption":"","slides":[{{"title":"","body":"","image_prompt":""}}]}}],
- "reels":[{{"caption":"","slides":[{{"title":"","body":"","voice":"","image_prompt":""}}]}}]}}
+ "reels":[{{"caption":"","slides":[{{"title":"","body":"","image_prompt":""}}]}}]}}
 Array lengths MUST exactly match the requested quantities above."""
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
@@ -163,38 +163,38 @@ def validate(c):
 def render(content, day):
     folder = OUT / day
     folder.mkdir(parents=True, exist_ok=True)
+    day_number = date.fromisoformat(day).toordinal()
+    handle = str(CONFIG.get("instagram_username", "")).lstrip("@")
+    brand = "" if handle in ("", "your.instagram") else handle
 
-    def make(name, s, size, page=None):
-        bg = art.background(s.get("image_prompt"), folder / f"{name}_bg.jpg", CONFIG["image_style"])
-        return media.card(folder / f"{name}.jpg", s["title"], s["body"], size, page, bg)
+    def make(name, slide, size, look, index=0, count=1):
+        bg = art.background(slide.get("image_prompt"), folder / f"{name}_bg.jpg", CONFIG["image_style"])
+        scene = media.scene(slide["title"], slide["body"], size, look, index, count, brand, bg)
+        return media.card(folder / f"{name}.jpg", scene), scene
 
-    def video(name, frames, durations, voices):
-        track = audio.soundtrack(folder / f"{name}.wav", durations, voices, f"{day}-{name}")
-        return media.video(frames, durations, track, folder / f"{name}.mp4")
+    def video(name, scenes, durations, slot):
+        track = audio.soundtrack(folder / f"{name}.wav", sum(durations), day_number, slot)
+        return media.video(scenes, durations, track, folder / f"{name}.mp4")
 
     files = {}
-    for i, s in enumerate(content["stories"], 1):
+    for i, story in enumerate(content["stories"], 1):
         name = f"story_{i}"
-        image = make(name, s, (1080, 1920))
-        files[name] = [video(name, [image], [8], [None])] if CONFIG.get("story_music") else [image]
+        image, scene = make(name, story, (1080, 1920), media.theme(day_number, i))
+        files[name] = [video(name, [scene], [max(6, media.duration(story))], i)
+                       if CONFIG.get("story_music") else image]
 
     for post_i, post in enumerate(content["posts"], 1):
         key = f"post_{post_i}"
-        slides = post["slides"]
-        files[key] = [make(f"{key}_{i}", slide, (1080, 1350), (i, len(slides)))
-                      for i, slide in enumerate(slides, 1)]
+        look, slides = media.theme(day_number, 3 + post_i), post["slides"]
+        files[key] = [make(f"{key}_{i+1}", slide, (1080, 1350), look, i, len(slides))[0]
+                      for i, slide in enumerate(slides)]
 
     for reel_i, reel in enumerate(content["reels"], 1):
         key = f"reel_{reel_i}"
-        frames, durations, voices = [], [], []
-        for i, slide in enumerate(reel["slides"]):
-            frames.append(make(f"{key}_{i+1}", slide, (1080, 1920)))
-            voice = None
-            if CONFIG.get("voiceover") and slide.get("voice"):
-                voice = audio.speak(slide["voice"], folder / f"{key}_voice_{i}.mp3")
-            voices.append(voice)
-            durations.append(4 if voice is None else round(max(3.5, len(voice) / audio.SR + 0.6), 2))
-        files[key] = [video(key, frames, durations, voices)]
+        look, slides = media.theme(day_number, 4 + len(content["posts"]) + reel_i), reel["slides"]
+        scenes = [make(f"{key}_{i+1}", slide, (1080, 1920), look, i, len(slides))[1]
+                  for i, slide in enumerate(slides)]
+        files[key] = [video(key, scenes, [media.duration(x) for x in slides], 4 + reel_i)]
     return files
 
 
