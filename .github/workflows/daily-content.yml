@@ -1,0 +1,49 @@
+name: Daily Instagram Content
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+    - cron: "47 6 * * *"   # backup: does nothing if today is done
+    - cron: "17 11 * * *"   # second backup
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-content
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libfribidi0
+      - run: pip install -r requirements.txt
+      - name: Generate and schedule
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python generate.py
+      - name: Save memory
+        if: always()
+        run: |
+          git config user.name "Content Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add memory/
+          git add output/*.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Update memory"
+          git pull --rebase && git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: media
+          path: output/
+          retention-days: 7
