@@ -31,7 +31,7 @@ def gql(query, variables=None):
 def instagram_channel():
     found = []
     for org in gql("{ account { organizations { id } } }")["account"]["organizations"]:
-        q = "query($o: OrganizationId!){ channels(input:{organizationId:$o}){ id service type } }"
+        q = "query($o: OrganizationId!){ channels(input:{organizationId:$o}){ id service type name displayName } }"
         found += [(org["id"], c) for c in gql(q, {"o": org["id"]})["channels"]
                   if c["service"].lower() == "instagram"]
     if len(found) != 1:
@@ -39,6 +39,7 @@ def instagram_channel():
     org_id, ch = found[0]
     if (ch.get("type") or "").lower() == "profile":
         raise RuntimeError("Instagram must be a Creator/Business account for automatic publishing")
+    print(f"==> Buffer Instagram channel: {ch.get('displayName')} | {ch.get('name')}")
     return org_id, ch["id"]
 
 
