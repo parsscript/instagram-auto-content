@@ -18,6 +18,7 @@ ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 STATE = ROOT / "memory" / "state.json"
 OUT = ROOT / "output"
+(ROOT / "memory").mkdir(exist_ok=True)
 DRY = os.getenv("DRY_RUN") == "1"
 
 def load(path, default):
@@ -220,6 +221,7 @@ def due_time(day, slot, order):
 
 def main():
     today = datetime.now(ZoneInfo(CONFIG["timezone"])).date().isoformat()
+    print(f"==> Business: {CONFIG.get('business_name')} | Instagram in config: {CONFIG.get('instagram_username')}")
     state = load(STATE, {"days": {}})
     day = state["days"].get(today)
 
