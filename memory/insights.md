@@ -5,6 +5,6 @@ BEST (learn the angle and hook, do not copy):
 - score 4.34 | Thu 18:20 | reactions=1, engagementRate=0.93, views=120, totalTimeWatched=2.45, averageTimeWatched=1.34, reach=107 | بدون نیاز به نصب 
 - score 2.71 | Fri 13:12 | views=31, reach=20, engagementRate=11.11, reactions=2 | 
 WEAKEST (avoid these patterns):
-- score 0.04 | Sat 00:35 | views=4 | 
-- score 0.02 | Sat 13:06 | views=2 | 
-- score 0.02 | Sat 12:51 | views=2 | 
+- score 0.04 | Sat 18:00 | views=4 | 
+- score 0.04 | Sat 17:00 | views=4 | 
+- score 0.02 | Sat 18:00 | views=2 | 
