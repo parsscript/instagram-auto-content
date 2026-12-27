@@ -6,21 +6,23 @@
       "items": {
         "story_1": {
           "id": "6b2ed1409150bd720a636de6",
-          "score": 0.06
+          "score": 0.41
         },
         "post_1": {
-          "id": "6b2ed14320526577bb7cebd8"
+          "id": "6b2ed14320526577bb7cebd8",
+          "score": 1.64
         },
         "story_2": {
           "id": "6b2ed1442b0a871074f5ce01",
-          "score": 0.04
+          "score": 0.29
         },
         "story_3": {
           "id": "6b2ed1456a8dfd2bf7ebff41",
-          "score": 0.04
+          "score": 0.25
         },
         "reel_1": {
-          "id": "6b2ed146b240e18b87a6274e"
+          "id": "6b2ed146b240e18b87a6274e",
+          "score": 24.68
         }
       }
     },
@@ -29,19 +31,45 @@
       "title": "معرفی ابزار کاربردی هوش مصنوعی برای کدنویسی سریع‌تر",
       "items": {
         "story_1": {
-          "id": "6b2f9f223b7750b7eaf3ee30"
+          "id": "6b2f9f223b7750b7eaf3ee30",
+          "score": 0.2
         },
         "post_1": {
-          "id": "6b2f9f262b0a87107438950a"
+          "id": "6b2f9f262b0a87107438950a",
+          "score": 2.38
         },
         "story_2": {
-          "id": "6b2f9f273b7750b7eaf3eff5"
+          "id": "6b2f9f273b7750b7eaf3eff5",
+          "score": 0.2
         },
         "story_3": {
-          "id": "6b2f9f279150bd720aa5a51e"
+          "id": "6b2f9f279150bd720aa5a51e",
+          "score": 0.17
         },
         "reel_1": {
-          "id": "6b2f9f291190b2fe84fe8a05"
+          "id": "6b2f9f291190b2fe84fe8a05",
+          "score": 19.25
+        }
+      }
+    },
+    "2026-12-27": {
+      "topic": "معرفی ابزارهای مفید هوش مصنوعی",
+      "title": "معرفی ابزار و پاسخ به پرسش‌های هوش مصنوعی",
+      "items": {
+        "story_1": {
+          "id": "6b30f37a7ef1858d850ef5bd"
+        },
+        "post_1": {
+          "id": "6b30f37e7b4f623d92635814"
+        },
+        "story_2": {
+          "id": "6b30f37fbdeb193644aab55e"
+        },
+        "story_3": {
+          "id": "6b30f380099bea9d03fa68db"
+        },
+        "reel_1": {
+          "id": "6b30f381cd21efd262850993"
         }
       }
     }
