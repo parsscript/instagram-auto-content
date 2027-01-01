@@ -5,6 +5,6 @@ BEST (learn the angle and hook, do not copy):
 - score 12.81 | Sat 02:03 | reactions=1, engagementRate=2.54, views=145, shares=1, saves=1, totalTimeWatched=7.52, averageTimeWatched=3.55, reach=118 | برای دریافت فایل کلمه دانلود رو کامنت کن.
 - score 8.92 | Fri 11:15 | reactions=1, engagementRate=1.68, views=154, saves=1, totalTimeWatched=6.48, averageTimeWatched=3.21, reach=119 | کافیه صفحه کتاب موردنظرت رو باز کنی، ابزار رو اجرا کنی و فقط با یک کلیک محتوا رو کپی و دریافت کنی.
 WEAKEST (avoid these patterns):
-- score 0.01 | Thu 18:00 | views=1 | 
-- score 0.01 | Thu 17:00 | views=1 | 
-- score 0.01 | Thu 16:37 | views=1 | 
+- score 0.02 | Mon 18:00 | views=2 | 
+- score 0.02 | Mon 17:28 | views=2 | 
+- score 0.02 | Mon 17:00 | views=2 | 
