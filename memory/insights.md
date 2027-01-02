@@ -5,6 +5,6 @@ BEST (learn the angle and hook, do not copy):
 - score 13.39 | Tue 20:00 | reactions=2, engagementRate=3.64, views=119, saves=2, totalTimeWatched=5.99, averageTimeWatched=3.15, reach=110 | در چالش‌های برنامه‌نویسی، یک پرامپت استاندارد تفاوت بین کلافگی طولانی و حل سریع کده. این ترفند کوتاه
 - score 12.81 | Sat 02:03 | reactions=1, engagementRate=2.54, views=145, shares=1, saves=1, totalTimeWatched=7.52, averageTimeWatched=3.55, reach=118 | برای دریافت فایل کلمه دانلود رو کامنت کن.
 WEAKEST (avoid these patterns):
-- score 0.02 | Mon 18:00 | views=2 | 
-- score 0.02 | Mon 17:28 | views=2 | 
-- score 0.02 | Mon 17:00 | views=2 | 
+- score 0.01 | Sat 13:37 | views=1 | 
+- score 0.01 | Sat 13:22 | views=1 | 
+- score 0.01 | Fri 18:00 | views=1 | 
